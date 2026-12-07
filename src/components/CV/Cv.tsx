@@ -31,10 +31,12 @@ const Cv = ({ isAdmin = false }: CvProps) => {
   // the CV follows the site language (switch in the navbar)
   const { lang, setLang } = useLang()
   const [version, setVersion] = useState<CvVersion>('design')
-  const t = cvContent[lang]
+  const content = cvContent[lang]
 
   const pageRef = useRef<HTMLDivElement>(null)
   const [tags, setTagsState] = useState<CvTags>(defaultTags)
+  // accroche personnalisée (admin) ou accroche par défaut
+  const t = { ...content, summary: tags.summaries[lang] ?? content.summary }
   const previousTags = useRef<CvTags | null>(null)
   const [overflow, setOverflow] = useState(false)
   const wasOverflowing = useRef(false)
@@ -120,6 +122,8 @@ const Cv = ({ isAdmin = false }: CvProps) => {
           editable={version === 'design'}
           notice={notice}
           overflow={overflow}
+          lang={lang}
+          defaultSummary={content.summary}
         />
       )}
 

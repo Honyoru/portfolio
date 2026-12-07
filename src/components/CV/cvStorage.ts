@@ -1,12 +1,18 @@
 // Brouillon et templates du CV, stockés dans le navigateur de l'admin (localStorage).
 // Rien n'est envoyé au serveur : le CV public reste celui de cvContent.ts.
-import { masteredTags, practicedTags, systemTags } from './cvContent'
+import { masteredTags, practicedTags, systemTags, type CvLang } from './cvContent'
 
 export interface CvTags {
   masteredTags: string[]
   practicedTags: string[]
   systemTags: string[]
+  // accroche personnalisée par langue (absente = accroche par défaut)
+  summaries: Partial<Record<CvLang, string>>
 }
+
+export type TagGroup = 'masteredTags' | 'practicedTags' | 'systemTags'
+
+export const MAX_SUMMARY_LENGTH = 800
 
 export interface CvTemplate extends CvTags {
   name: string
@@ -25,13 +31,34 @@ export const defaultTags: CvTags = {
   masteredTags: [...masteredTags],
   practicedTags: [...practicedTags],
   systemTags: [...systemTags],
+  summaries: {},
 }
 
-export const pickTags = ({ masteredTags, practicedTags, systemTags }: CvTags): CvTags => ({
+export const pickTags = ({
   masteredTags,
   practicedTags,
   systemTags,
+  summaries,
+}: CvTags): CvTags => ({
+  masteredTags,
+  practicedTags,
+  systemTags,
+  summaries,
 })
+
+export const cleanSummary = (value: string) =>
+  value.trim().replace(/\s+/g, ' ').slice(0, MAX_SUMMARY_LENGTH)
+
+// les anciens brouillons n'ont pas d'accroche : on accepte l'absence
+function sanitizeSummaries(value: unknown): Partial<Record<CvLang, string>> {
+  if (!value || typeof value !== 'object') return {}
+  const result: Partial<Record<CvLang, string>> = {}
+  for (const lang of ['fr', 'en'] as const) {
+    const text = (value as Record<string, unknown>)[lang]
+    if (typeof text === 'string' && cleanSummary(text)) result[lang] = cleanSummary(text)
+  }
+  return result
+}
 
 export const cleanTag = (value: string) => value.trim().replace(/\s+/g, ' ').slice(0, MAX_TAG_LENGTH)
 
@@ -46,12 +73,17 @@ function sanitizeTagList(value: unknown): string[] | null {
 
 export function sanitizeCvTags(value: unknown): CvTags | null {
   if (!value || typeof value !== 'object') return null
-  const { masteredTags, practicedTags, systemTags } = value as Record<string, unknown>
+  const { masteredTags, practicedTags, systemTags, summaries } = value as Record<string, unknown>
   const mastered = sanitizeTagList(masteredTags)
   const practiced = sanitizeTagList(practicedTags)
   const systems = sanitizeTagList(systemTags)
   return mastered && practiced && systems
-    ? { masteredTags: mastered, practicedTags: practiced, systemTags: systems }
+    ? {
+        masteredTags: mastered,
+        practicedTags: practiced,
+        systemTags: systems,
+        summaries: sanitizeSummaries(summaries),
+      }
     : null
 }
 

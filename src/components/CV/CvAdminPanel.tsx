@@ -3,8 +3,11 @@
 import { lockCvAdmin } from '@/app/cv/actions'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import styles from './cv.module.css'
+import type { CvLang } from './cvContent'
 import {
+  MAX_SUMMARY_LENGTH,
   MAX_TAG_LENGTH,
+  cleanSummary,
   cleanTag,
   cleanTemplateName,
   defaultTags,
@@ -14,6 +17,7 @@ import {
   saveTemplates,
   type CvTags,
   type CvTemplate,
+  type TagGroup,
 } from './cvStorage'
 
 interface CvAdminPanelProps {
@@ -22,9 +26,9 @@ interface CvAdminPanelProps {
   editable: boolean
   notice: string | null
   overflow: boolean
+  lang: CvLang
+  defaultSummary: string
 }
-
-type TagGroup = keyof CvTags
 
 const groups: { key: TagGroup; label: string }[] = [
   { key: 'masteredTags', label: 'Bonne maîtrise' },
@@ -32,8 +36,30 @@ const groups: { key: TagGroup; label: string }[] = [
   { key: 'systemTags', label: 'Systèmes' },
 ]
 
-const CvAdminPanel = ({ tags, onChange, editable, notice, overflow }: CvAdminPanelProps) => {
+const CvAdminPanel = ({
+  tags,
+  onChange,
+  editable,
+  notice,
+  overflow,
+  lang,
+  defaultSummary,
+}: CvAdminPanelProps) => {
   const [templates, setTemplates] = useState<CvTemplate[]>([])
+  const currentSummary = tags.summaries[lang] ?? defaultSummary
+  const [summaryDraft, setSummaryDraft] = useState(currentSummary)
+
+  // resynchronise le champ quand l'accroche change (langue, template, annulation…)
+  useEffect(() => setSummaryDraft(currentSummary), [currentSummary])
+
+  const setSummary = (text: string | null) => {
+    const summaries = { ...tags.summaries }
+    const clean = text === null ? '' : cleanSummary(text)
+    if (!clean || clean === defaultSummary) delete summaries[lang]
+    else summaries[lang] = clean
+    onChange({ ...tags, summaries })
+  }
+
   const [templateName, setTemplateName] = useState('')
   const [message, setMessage] = useState<string | null>(null)
   const importRef = useRef<HTMLInputElement>(null)
@@ -186,6 +212,34 @@ const CvAdminPanel = ({ tags, onChange, editable, notice, overflow }: CvAdminPan
             </form>
           </div>
         ))}
+      </fieldset>
+
+      <fieldset disabled={!editable} className={styles.adminGroup}>
+        <h3>Accroche ({lang === 'fr' ? 'français' : 'anglais'})</h3>
+        <textarea
+          className={styles.adminSummary}
+          value={summaryDraft}
+          onChange={(e) => setSummaryDraft(e.target.value)}
+          maxLength={MAX_SUMMARY_LENGTH}
+          rows={4}
+          aria-label="Accroche"
+        />
+        <div className={styles.adminRow}>
+          <button
+            type="button"
+            onClick={() => setSummary(summaryDraft)}
+            disabled={cleanSummary(summaryDraft) === currentSummary}
+          >
+            Appliquer
+          </button>
+          <button
+            type="button"
+            onClick={() => setSummary(null)}
+            disabled={tags.summaries[lang] === undefined}
+          >
+            Accroche par défaut
+          </button>
+        </div>
       </fieldset>
 
       <div className={styles.adminGroup}>

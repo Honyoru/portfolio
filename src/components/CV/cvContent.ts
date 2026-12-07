@@ -119,9 +119,9 @@ export const cvContent: Record<CvLang, CvContent> = {
     languages: ['Français – langue maternelle', 'Anglais – C1'],
     rncpTitle: "Titre RNCP Architecte de Systèmes d'Information",
     jobTitle: 'Développeur logiciel',
-    subtitle: 'Compétiteur esport • Organisateur de tournois • Développeur de jeux et de logiciels',
+    subtitle: 'Progresser, et faire progresser les autres.',
     summary:
-      "J'aime comprendre pourquoi les choses fonctionnent et affronter plus fort que moi pour progresser. En compétition comme en code, je revois mes erreurs et j'essaie de nouvelles approches. Organisateur de tournois depuis 2020 et titulaire d'une licence d'informatique, je cherche une alternance en développement logiciel pour mettre cette envie de progresser au service de vos projets.",
+      "Je crois qu'on progresse en comprenant comment les choses fonctionnent et en affrontant plus fort que soi, et qu'on grandit encore en aidant les autres à progresser. En compétition comme en code, je revois mes erreurs et j'essaie de nouvelles approches. Organisateur de tournois depuis 2020 et titulaire d'une licence d'informatique, je cherche une alternance en développement logiciel dans une entreprise qui partage cette culture de la progression.",
     experiences: [
       {
         title: 'Organisateur de tournois esport',
@@ -207,9 +207,9 @@ export const cvContent: Record<CvLang, CvContent> = {
     languages: ['French – native', 'English – C1'],
     rncpTitle: 'RNCP-certified Information Systems Architect',
     jobTitle: 'Software Developer',
-    subtitle: 'Esports competitor • Tournament organizer • Game & software developer',
+    subtitle: 'Improve, and help others improve.',
     summary:
-      'I love understanding why things work the way they do and facing stronger opponents to improve. In competition as in code, I review my mistakes and try new approaches. A tournament organizer since 2020 with a Bachelor’s degree in Computer Science, I am looking for a software development work-study position where this drive to improve can serve your projects.',
+      'I believe we improve by understanding how things work and by facing stronger opponents, and that we grow even more by helping others improve. In competition as in code, I review my mistakes and try new approaches. A tournament organizer since 2020 with a Bachelor’s degree in Computer Science, I am looking for a software development work-study position in a company that shares this culture of continuous improvement.',
     experiences: [
       {
         title: 'Esports tournament organizer',
