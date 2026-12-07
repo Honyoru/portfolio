@@ -2,7 +2,6 @@
 import { footerLinks } from '@/appData'
 import { socials } from '@/appData/personal'
 import { useT } from '@/i18n/LanguageProvider'
-import LanguageSwitch from '@/i18n/LanguageSwitch'
 
 
 const Footer = () => {
@@ -78,10 +77,6 @@ const Footer = () => {
             </li>
           ))}
         </ul>
-        <div>
-          <p className="text-neutral mb-8 text-right text-sm">{t.footer.languages}</p>
-          <LanguageSwitch className="flex justify-end gap-8 md:gap-4 lg:gap-8" />
-        </div>
       </div>
 
       <div data-footer-ring className="bg-neutral/4 absolute top-1/2 -right-[40%] z-0 h-[120dvw] w-[120dvw] -translate-y-1/2 rounded-full p-14 md:top-0 md:-right-[255px] md:-bottom-[450px] md:size-[1030px] md:-translate-y-0 md:p-20">

@@ -1,25 +1,30 @@
 import styles from './cvAts.module.css'
-import { contactInfo, devTags, systemTags, type CvContent, type CvLang } from './cvContent'
+import { contactInfo, type CvContent, type CvLang } from './cvContent'
+import type { CvTags } from './cvStorage'
 
 interface CvAtsProps {
   t: CvContent
   lang: CvLang
+  tags: CvTags
 }
 
 // Version ATS : une seule colonne, texte brut, aucune image / icône / couleur,
 // pour être lue correctement par les logiciels de tri de candidatures.
-const CvAts = ({ t, lang }: CvAtsProps) => {
+const CvAts = ({ t, lang, tags }: CvAtsProps) => {
   const { phone, email, city, github, linkedin, portfolio } = contactInfo
 
   return (
     <article className={styles.page} id="cv">
       <header>
         <h1>Romain VIALA</h1>
-        <h1>
+        <h1>{t.jobTitle}</h1>
+        <p>
           EPITECH{lang === 'fr' ? ' : ' : ': '}
-          {t.jobTitle}
-        </h1>
+          {t.rncpTitle}
+        </p>
         <p>{t.lookingFor}</p>
+        <p>{t.rhythm}</p>
+        <p>{t.duration}</p>
         <p>{t.subtitle}</p>
         <p>{t.summary}</p>
       </header>
@@ -41,28 +46,32 @@ const CvAts = ({ t, lang }: CvAtsProps) => {
       </section>
 
       <section>
-        <h2>{t.headings.experiences}</h2>
-        {t.experiences.map(({ title, date, org, points }) => (
+        <h2>{t.headings.projects}</h2>
+        {t.projects.map(({ title, description, contribution, contributionLabel }) => (
           <div className={styles.item} key={title}>
-            <h3>
-              {title} {date}
-            </h3>
-            <p>{org}</p>
-            <ul>
-              {points.map((point) => (
-                <li key={point}>{point}</li>
-              ))}
-            </ul>
+            <h3>{title}</h3>
+            <p>{description}</p>
+            {contribution && (
+              <p>
+                {contributionLabel ?? t.headings.contribution}
+                {lang === 'fr' ? ' : ' : ': '}
+                {contribution}
+              </p>
+            )}
           </div>
         ))}
       </section>
 
       <section>
-        <h2>{t.headings.projects}</h2>
-        {t.projects.map(({ title, description }) => (
-          <p key={title}>
-            {title} {description}
-          </p>
+        <h2>{t.headings.experiences}</h2>
+        {t.experiences.map(({ title, date, org, description }) => (
+          <div className={styles.item} key={title}>
+            <h3>
+              {title} {date}
+            </h3>
+            <p>{org}</p>
+            <p>{description}</p>
+          </div>
         ))}
       </section>
 
@@ -71,35 +80,57 @@ const CvAts = ({ t, lang }: CvAtsProps) => {
         {t.education.map(({ title, date, org }) => (
           <div className={styles.item} key={title}>
             <h3>
-              {title} {date}
+              {org ?? title} {date}
             </h3>
-            {org && <p>{org}</p>}
+            {org && <p>{title}</p>}
           </div>
         ))}
       </section>
 
       <section>
         <h3>{t.headings.dev}</h3>
-        <p>{devTags.join(' ')}</p>
+        <p>
+          {t.headings.mastered}
+          {lang === 'fr' ? ' : ' : ': '}
+          {tags.masteredTags.join(', ')}
+        </p>
+        <p>
+          {t.headings.practiced}
+          {lang === 'fr' ? ' : ' : ': '}
+          {tags.practicedTags.join(', ')}
+        </p>
       </section>
 
       <section>
         <h3>{t.headings.systems}</h3>
-        <p>{systemTags.join(' ')}</p>
+        <p>{tags.systemTags.join(', ')}</p>
+      </section>
+
+      <section>
+        <h3>{t.headings.esport}</h3>
+        <p>{t.esport.text}</p>
+        <ul>
+          {t.esport.stats.map(({ value, label, detail }) => (
+            <li key={value}>
+              {[value, label].filter(Boolean).join(' ')}
+              {detail && ` (${detail})`}
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section>
         <h3>{t.headings.softSkills}</h3>
         <ul>
-          {t.softSkills.map((skill) => (
-            <li key={skill}>{skill}</li>
+          {t.softSkills.map(({ label, proof }) => (
+            <li key={label}>{proof ? `${label} (${proof})` : label}</li>
           ))}
         </ul>
       </section>
 
       <section>
         <h3>{t.headings.languages}</h3>
-        <p>{t.languages.join(' ')}</p>
+        <p>{t.languages.join(', ')}</p>
       </section>
     </article>
   )

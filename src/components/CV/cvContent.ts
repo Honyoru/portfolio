@@ -16,18 +16,25 @@ export const contactInfo = {
   },
 }
 
+// Compétences classées par niveau réel de maîtrise
+export const masteredTags = ['C', 'Java', 'Python', 'JavaScript', 'Git']
+export const practicedTags = ['Rust', 'Next.js', 'React', 'HTML/CSS', 'Tailwind', 'SQL']
 export const systemTags = ['Linux', 'Bash']
 
 interface CvExperience {
   title: string
   date: string
   org: string
-  points: string[]
+  description: string
 }
 
 interface CvProject {
   title: string
   description: string
+  // ligne « Ma part : … » (absente pour un projet personnel)
+  contribution?: string
+  // remplace « Ma part » (ex. projet réalisé seul)
+  contributionLabel?: string
 }
 
 interface CvEducation {
@@ -38,19 +45,32 @@ interface CvEducation {
 
 export interface CvContent {
   lookingFor: string
+  rhythm: string
+  duration: string
   headings: {
     contact: string
     dev: string
+    mastered: string
+    practiced: string
+    contribution: string
     systems: string
     links: string
+    esport: string
     softSkills: string
     languages: string
     experiences: string
     projects: string
     education: string
   }
-  softSkills: string[]
+  esport: {
+    text: string
+    // mini encadrés récapitulatifs (colonne de droite)
+    stats: { value: string; label?: string; detail?: string }[]
+  }
+  // atout + exemple vécu qui le prouve
+  softSkills: { label: string; proof?: string }[]
   languages: string[]
+  rncpTitle: string
   jobTitle: string
   subtitle: string
   summary: string
@@ -59,112 +79,89 @@ export interface CvContent {
   education: CvEducation[]
 }
 
-export const devTags = [
-  'Python',
-  'C',
-  'JavaScript',
-  'HTML/CSS',
-  'Next.js',
-  'React',
-  'Tailwind',
-  'Git',
-  'Java',
-  'Rust',
-  'ASM',
-  'SQL',
-  'MongoDB',
-  'Claude',
-]
-
 export const cvContent: Record<CvLang, CvContent> = {
   fr: {
-    lookingFor: "Recherche d'alternance",
+    lookingFor: 'Alternance dès janvier 2027',
+    rhythm: '4 sem. entreprise / 2 sem. école',
+    duration: 'Durée : 33 mois',
     headings: {
       contact: 'Contact',
       dev: 'Langages & Dev',
+      mastered: 'Bonne maîtrise',
+      practiced: 'Utilisés en projet',
+      contribution: 'Ma part',
       systems: 'Systèmes',
       links: 'Liens',
-      softSkills: 'Soft skills',
+      esport: 'Compétition esport',
+      softSkills: 'Atouts',
       languages: 'Langues',
       experiences: 'Expériences',
       projects: 'Projets',
       education: 'Diplômes & Formations',
     },
+    esport: {
+      text: "Joueur de Falco sur Super Smash Bros. Ultimate (SSBU) depuis 2019, j'ai su progresser et me hisser parmi les meilleurs joueurs grâce à ma soif d'apprendre et à ma capacité à analyser mes adversaires.",
+      stats: [
+        { value: 'Top 300', label: 'FR' },
+        { value: '3', label: 'équipes', detail: 'AESE | Creator | MUC' },
+        { value: '400+', label: 'tournois joués', detail: 'France & international' },
+        { value: 'Coaching' },
+      ],
+    },
     softSkills: [
-      'Autonome',
-      'Curieux',
-      'Polyvalent',
-      'Gestion de projet',
-      "Gestion d'équipe",
-      'Permis B – Véhiculé',
+      { label: 'Curiosité', proof: 'Rust appris en autodidacte' },
+      { label: 'Remise en question', proof: 'revue de matchs' },
+      { label: 'Adaptabilité', proof: 'imprévus en tournoi' },
+      { label: 'Gestion de la pression', proof: 'phases finales' },
+      { label: 'Gestion de projet', proof: '30 à 50 tournois' },
+      { label: 'Permis B – Véhiculé' },
     ],
-    languages: ['Français', 'Anglais'],
-    jobTitle: "Architecte de Systèmes d'Information",
-    subtitle: 'Développement logiciel • Web • Gestion de projet',
+    languages: ['Français – langue maternelle', 'Anglais – C1'],
+    rncpTitle: "Titre RNCP Architecte de Systèmes d'Information",
+    jobTitle: 'Développeur logiciel',
+    subtitle: 'Compétiteur esport • Organisateur de tournois • Développeur de jeux et de logiciels',
     summary:
-      "Actuellement en Pré-MSc à Epitech (2026-2029), je recherche une entreprise pour m’accompagner jusqu’à l'obtention du titre d’Architecte de Systèmes d’Information. Mon expérience dans l’événementiel m’a permis de développer la gestion de projet, le travail en équipe, le respect des deadlines et la gestion des imprévus, des compétences que je souhaite mettre au service de vos projets techniques.",
+      "J'aime comprendre pourquoi les choses fonctionnent et affronter plus fort que moi pour progresser. En compétition comme en code, je revois mes erreurs et j'essaie de nouvelles approches. Organisateur de tournois depuis 2020 et titulaire d'une licence d'informatique, je cherche une alternance en développement logiciel pour mettre cette envie de progresser au service de vos projets.",
     experiences: [
       {
-        title: "Animateur socioculturel et créateur d'événements esportifs",
-        date: '2024 – 2025',
-        org: 'Francas du Gard',
-        points: [
-          'Gestion des priorités et adaptabilité.',
-          'Collaboration et coordination en équipe.',
-          'Accompagnement des utilisateurs dans la prise en main des outils.',
-          'Résolution des imprévus et adaptation aux contraintes.',
-          "Conception et organisation d'événements esportifs.",
-          'Coordination de projets et planification des activités.',
-        ],
-      },
-      {
-        title: "Organisation d'événements e-sportifs",
+        title: 'Organisateur de tournois esport',
         date: '2020 – 2026',
         org: 'AESE / Creator / UpsetFactory / MUC',
-        points: [
-          'Planification et gestion de projet',
-          'Coordination et collaboration en équipe',
-          'Gestion des ressources matérielles',
-          'Résolution de problèmes et gestion des imprévus',
-          'Organisation des tâches et gestion des priorités',
-        ],
+        description:
+          "J'ai organisé 30 à 50 tournois (jusqu'à une centaine de participants) en tant que TO : déroulement, stream et logistique, avec une dizaine de personnes et 10 à 20 setups. J'y ai appris à gérer les imprévus : panne d'internet, joueurs ou installation en retard…",
+      },
+      {
+        title: "Animateur socioculturel et créateur d'événements esport",
+        date: '2024 – 2025',
+        org: 'Francas du Gard',
+        description:
+          "J'ai animé des sessions esport régulières pour une dizaine de jeunes sur deux communes et lors d'événements familiaux (ex. Monumet). En fin de contrat, j'ai créé presque seul un événement pour 20 à 25 jeunes (communication, logistique, stream, déroulement). J'ai aussi animé des ateliers jeu vidéo pour seniors (4 à 5 par séance).",
       },
     ],
     projects: [
       {
-        title: 'Bubbles',
-        description: "Site web de recherche d'emploi. Utilisation d'outils modernes comme Next.js",
-      },
-      {
         title: 'Depth Diablo',
         description:
-          'Dungeon crawler 2D (roguelite) en Java/LibGDX développé en équipe de 3 : 3 classes, boss, niveaux procéduraux. Design patterns, tests unitaires.',
+          "Roguelite 2D en Java/LibGDX, réalisé en trinôme en 3 semaines. Objectif : une architecture solide pour ajouter facilement les fonctionnalités du jeu par la suite. Pour le démontrer : plusieurs vues (hitbox, affichage des événements…), environ 1 000 tests unitaires et l'utilisation de design patterns.",
+        contribution: 'Création des objets, gestion des hitbox, intégration de la musique…',
       },
       {
         title: 'Simulateur de particules',
         description:
-          'Simulation 2D de particules en temps réel en Rust (macroquad) : gravité, rebonds, collisions entre particules.',
+          "Projet personnel réalisé pour apprendre Rust. Le but est de créer des particules et des modes qui changent les interactions entre elles (collisions classiques, règles selon les couleurs, reproduction des nuées d'oiseaux (Boids)…).",
       },
       {
-        title: 'Hérisson vs Blaireau',
-        description:
-          'Jeu de capture de zone multijoueur via mobile (écran projeté, téléphone en guise de manette).',
-      },
-      {
-        title: 'Compilateur en C',
-        description:
-          "Création d'un compilateur en langage C. Gestion de la reconnaissance de pattern.",
-      },
-      {
-        title: "Jeu d'escalade",
-        description: "Jeu d'escalade en 3D développé en C.",
+        title: 'Bubbles',
+        description: 'Site de job dating en Next.js, réalisé en duo en 2 semaines.',
+        contribution:
+          "Base de données, gestion des types d'utilisateurs et des comptes (création, suppression…), design responsive et agréable pour l'utilisateur.",
       },
     ],
     education: [
       {
         title: "Pré-MSc / MSc – Titre RNCP Architecte de Systèmes d'Information",
         date: '2026 – 2029',
-        org: 'Epitech – Gestion de projet, apprentissage web',
+        org: 'Epitech – Gestion de projet et apprentissage web',
       },
       { title: 'TFP Animateur Esport', date: '2024 – 2025' },
       { title: "Licence d'informatique", date: '2017 – 2020' },
@@ -172,92 +169,87 @@ export const cvContent: Record<CvLang, CvContent> = {
   },
 
   en: {
-    lookingFor: 'Seeking a work-study position',
+    lookingFor: 'Work-study from January 2027',
+    rhythm: '4 weeks company / 2 weeks school',
+    duration: 'Duration: 33 months',
     headings: {
       contact: 'Contact',
       dev: 'Languages & Dev',
+      mastered: 'Proficient',
+      practiced: 'Used in projects',
+      contribution: 'My part',
       systems: 'Systems',
       links: 'Links',
-      softSkills: 'Soft skills',
+      esport: 'Competitive esports',
+      softSkills: 'Strengths',
       languages: 'Languages',
       experiences: 'Experience',
       projects: 'Projects',
       education: 'Education',
     },
+    esport: {
+      text: 'A Falco player in Super Smash Bros. Ultimate (SSBU) since 2019, I worked my way up among the top players thanks to my thirst for learning and my ability to analyze my opponents.',
+      stats: [
+        { value: 'Top 300', label: 'FR' },
+        { value: '3', label: 'teams', detail: 'AESE | Creator | MUC' },
+        { value: '400+', label: 'tournaments played', detail: 'France & abroad' },
+        { value: 'Coaching' },
+      ],
+    },
     softSkills: [
-      'Autonomous',
-      'Curious',
-      'Versatile',
-      'Project management',
-      'Team management',
-      "Driver's license – Own car",
+      { label: 'Curiosity', proof: 'self-taught Rust' },
+      { label: 'Self-review', proof: 'rewatching my matches' },
+      { label: 'Adaptability', proof: 'live tournament issues' },
+      { label: 'Composure', proof: 'tournament finals' },
+      { label: 'Project management', proof: '30–50 tournaments' },
+      { label: "Driver's license – Own car" },
     ],
-    languages: ['French', 'English'],
-    jobTitle: 'Information Systems Architect',
-    subtitle: 'Software development • Web • Project management',
+    languages: ['French – native', 'English – C1'],
+    rncpTitle: 'RNCP-certified Information Systems Architect',
+    jobTitle: 'Software Developer',
+    subtitle: 'Esports competitor • Tournament organizer • Game & software developer',
     summary:
-      'Currently in the Pre-MSc program at Epitech (2026-2029), I am looking for a company to support me through to the Information Systems Architect degree. My experience in event management has helped me develop project management, teamwork, meeting deadlines and handling the unexpected — skills I want to bring to your technical projects.',
+      'I love understanding why things work the way they do and facing stronger opponents to improve. In competition as in code, I review my mistakes and try new approaches. A tournament organizer since 2020 with a Bachelor’s degree in Computer Science, I am looking for a software development work-study position where this drive to improve can serve your projects.',
     experiences: [
       {
-        title: 'Youth & community worker and esports event creator',
-        date: '2024 – 2025',
-        org: 'Francas du Gard',
-        points: [
-          'Prioritization and adaptability.',
-          'Team collaboration and coordination.',
-          'Helping users get started with tools.',
-          'Handling the unexpected and adapting to constraints.',
-          'Designing and organizing esports events.',
-          'Project coordination and activity planning.',
-        ],
-      },
-      {
-        title: 'Esports event organization',
+        title: 'Esports tournament organizer',
         date: '2020 – 2026',
         org: 'AESE / Creator / UpsetFactory / MUC',
-        points: [
-          'Project planning and management',
-          'Team coordination and collaboration',
-          'Equipment and resource management',
-          'Problem solving and handling the unexpected',
-          'Task organization and prioritization',
-        ],
+        description:
+          'I organized 30 to 50 tournaments (up to around 100 participants) as TO: running the event, streaming and logistics, with about ten people and 10 to 20 setups. It taught me to handle the unexpected: internet outages, late players or setup delays…',
+      },
+      {
+        title: 'Youth worker and esports event creator',
+        date: '2024 – 2025',
+        org: 'Francas du Gard',
+        description:
+          'I ran regular esports sessions with about ten young people across two towns, as well as activities at family events such as Monumet. Toward the end of my contract, I created an event for 20 to 25 young people almost single-handedly (communication, logistics, streaming, running the day). I also led video game discovery workshops for seniors (4 to 5 per session).',
       },
     ],
     projects: [
       {
-        title: 'Bubbles',
-        description: 'Job search website built with modern tools such as Next.js.',
-      },
-      {
         title: 'Depth Diablo',
         description:
-          '2D roguelite dungeon crawler in Java/LibGDX built in a team of 3: 3 classes, bosses, procedural levels. Design patterns, unit tests.',
+          'A 2D roguelite in Java/LibGDX, built by a team of 3 in 3 weeks. Goal: a solid architecture so that game features could easily be added later on. To demonstrate it, we built several views (hitboxes, event display…), set up around 1,000 unit tests and used design patterns.',
+        contribution: 'Items, hitbox handling, music integration…',
       },
       {
         title: 'Particle Simulator',
         description:
-          'Real-time 2D particle simulation in Rust (macroquad): gravity, edge bounces, particle-particle collisions.',
+          'Personal project built to learn Rust. The goal is to create particles and modes that change how they interact (classic collisions, color-based rules, bird flocking (Boids)…).',
       },
       {
-        title: 'Hedgehog vs Badger',
-        description:
-          'Multiplayer area-capture game played on mobile (projected screen, phones used as controllers).',
-      },
-      {
-        title: 'C Compiler',
-        description: 'Building a compiler in C, including pattern recognition.',
-      },
-      {
-        title: 'Climbing game',
-        description: '3D climbing game developed in C.',
+        title: 'Bubbles',
+        description: 'Job dating website in Next.js, built as a duo in 2 weeks.',
+        contribution:
+          'Database management, different user types, account creation and deletion… Built a responsive, user-friendly design.',
       },
     ],
     education: [
       {
         title: 'Pre-MSc / MSc – Information Systems Architect (RNCP certified)',
         date: '2026 – 2029',
-        org: 'Epitech – Project management, web development',
+        org: 'Epitech – Project management and web development',
       },
       { title: 'Esports Facilitator Certification (TFP)', date: '2024 – 2025' },
       { title: "Bachelor's Degree in Computer Science", date: '2017 – 2020' },

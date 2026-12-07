@@ -66,7 +66,6 @@ const en = {
     location: 'Location',
     credits: 'Credits',
     creditsText: 'Picture : Léa Richard / Template : Abdul Basit',
-    languages: 'Languages',
   },
   theme: {
     select: '_select-theme',
@@ -136,7 +135,6 @@ const fr: Dictionary = {
     location: 'Localisation',
     credits: 'Crédits',
     creditsText: 'Photo : Léa Richard / Modèle : Abdul Basit',
-    languages: 'Langues',
   },
   theme: {
     select: '_choisir-thème',
