@@ -64,8 +64,11 @@ export interface CvContent {
   }
   esport: {
     text: string
+    coaching: string
+    // lien vers le profil de compétiteur (résultats de tournois)
+    profile: { label: string; url: string; text: string }
     // mini encadrés récapitulatifs (colonne de droite)
-    stats: { value: string; label?: string; detail?: string }[]
+    stats: { value: string; label?: string; detail?: string; href?: string }[]
   }
   // atout + exemple vécu qui le prouve
   softSkills: { label: string; proof?: string }[]
@@ -100,12 +103,15 @@ export const cvContent: Record<CvLang, CvContent> = {
       education: 'Diplômes & Formations',
     },
     esport: {
+      profile: { label: 'Profil joueur :', url: 'https://www.supermajor.gg/ultimate/player/Honyoru?id=S1531740', text: 'supermajor.gg/Honyoru' },
       text: "Joueur de Falco sur Super Smash Bros. Ultimate (SSBU) depuis 2019, j'ai su progresser et me hisser parmi les meilleurs joueurs grâce à ma soif d'apprendre et à ma capacité à analyser mes adversaires.",
+      coaching:
+        "En coaching, j'ai accompagné une vingtaine de nouveaux joueurs : techniques de base, concepts fondamentaux, lecture des situations, et surtout analyser leurs propres matchs pour comprendre le pourquoi de chaque action, avec un suivi régulier de leur progression.",
       stats: [
-        { value: 'Top 300', label: 'FR' },
+        { value: 'Top 200–500', label: 'FR', detail: 'Semestre 2 2024', href: 'https://www.smashultimate.fr/rankings#fr_s2_24_4' },
         { value: '3', label: 'équipes', detail: 'AESE | Creator | MUC' },
         { value: '400+', label: 'tournois joués', detail: 'France & international' },
-        { value: 'Coaching' },
+        { value: 'Coaching', detail: '~20 joueurs' },
       ],
     },
     softSkills: [
@@ -164,7 +170,7 @@ export const cvContent: Record<CvLang, CvContent> = {
         org: 'Epitech – Gestion de projet et apprentissage web',
       },
       { title: 'TFP Animateur Esport', date: '2024 – 2025' },
-      { title: "Licence d'informatique", date: '2017 – 2020' },
+      { title: "Licence d'informatique", date: '2017 – 2020', org: 'Université Jean Monnet – Saint-Étienne' },
     ],
   },
 
@@ -188,12 +194,15 @@ export const cvContent: Record<CvLang, CvContent> = {
       education: 'Education',
     },
     esport: {
+      profile: { label: 'Player profile:', url: 'https://www.supermajor.gg/ultimate/player/Honyoru?id=S1531740', text: 'supermajor.gg/Honyoru' },
       text: 'A Falco player in Super Smash Bros. Ultimate (SSBU) since 2019, I worked my way up among the top players thanks to my thirst for learning and my ability to analyze my opponents.',
+      coaching:
+        'As a coach, I have helped about twenty new players learn the basic techniques and fundamental concepts, read situations, and above all analyze their own matches to understand the reasoning behind each action, while regularly following up on their progress.',
       stats: [
-        { value: 'Top 300', label: 'FR' },
+        { value: 'Top 200–500', label: 'FR', detail: 'H2 2024', href: 'https://www.smashultimate.fr/rankings#fr_s2_24_4' },
         { value: '3', label: 'teams', detail: 'AESE | Creator | MUC' },
         { value: '400+', label: 'tournaments played', detail: 'France & abroad' },
-        { value: 'Coaching' },
+        { value: 'Coaching', detail: '~20 players' },
       ],
     },
     softSkills: [
@@ -252,7 +261,7 @@ export const cvContent: Record<CvLang, CvContent> = {
         org: 'Epitech – Project management and web development',
       },
       { title: 'Esports Facilitator Certification (TFP)', date: '2024 – 2025' },
-      { title: "Bachelor's Degree in Computer Science", date: '2017 – 2020' },
+      { title: "Bachelor's Degree in Computer Science", date: '2017 – 2020', org: 'Jean Monnet University – Saint-Étienne, France' },
     ],
   },
 }

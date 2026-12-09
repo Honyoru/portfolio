@@ -4,6 +4,17 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 
+# ---- Dev (hot reload) ----
+# Le code source n'est pas copié : il est monté depuis l'hôte (voir compose.yaml)
+FROM node:22-alpine AS dev
+WORKDIR /app
+ENV NEXT_TELEMETRY_DISABLED=1
+COPY --from=deps --chown=node:node /app/node_modules ./node_modules
+RUN mkdir .next && chown node:node /app /app/.next
+USER node
+EXPOSE 3000
+CMD ["npx", "next", "dev", "--turbopack", "-H", "0.0.0.0"]
+
 # ---- Build ----
 FROM node:22-alpine AS builder
 WORKDIR /app

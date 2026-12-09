@@ -139,7 +139,7 @@ const Cv = ({ isAdmin = false }: CvProps) => {
                 alt="Romain Viala"
                 fill
                 priority
-                sizes="130px"
+                sizes="200px"
               />
             </div>
 
@@ -167,6 +167,12 @@ const Cv = ({ isAdmin = false }: CvProps) => {
                 </li>
                 <li>
                   <a href={portfolio.url}>{portfolio.label}/</a>
+                </li>
+                <li>
+                  {t.esport.profile.label}{' '}
+                  <a href={t.esport.profile.url} target="_blank" rel="noopener noreferrer">
+                    {t.esport.profile.text}
+                  </a>
                 </li>
               </ul>
               <div className={styles.qrs}>
@@ -277,15 +283,29 @@ const Cv = ({ isAdmin = false }: CvProps) => {
             <section>
               <h2>{t.headings.esport}</h2>
               <div className={styles.esport}>
-                <p>{t.esport.text}</p>
+                <div className={styles.esportText}>
+                  <p>{t.esport.text}</p>
+                  <p>{t.esport.coaching}</p>
+                </div>
                 <div className={styles.stats}>
-                  {t.esport.stats.map(({ value, label, detail }) => (
-                    <div className={styles.stat} key={value}>
-                      <b>{value}</b>
-                      {label && <span>{label}</span>}
-                      {detail && <small>{detail}</small>}
-                    </div>
-                  ))}
+                  {t.esport.stats.map(({ value, label, detail, href }) => {
+                    const content = (
+                      <>
+                        <b>{value}</b>
+                        {label && <span>{label}</span>}
+                        {detail && <small>{detail}</small>}
+                      </>
+                    )
+                    return href ? (
+                      <a className={styles.stat} key={value} href={href} target="_blank" rel="noopener noreferrer">
+                        {content}
+                      </a>
+                    ) : (
+                      <div className={styles.stat} key={value}>
+                        {content}
+                      </div>
+                    )
+                  })}
                 </div>
               </div>
             </section>

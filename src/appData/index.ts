@@ -165,8 +165,8 @@ export const aboutSections: { title: Localized<string>; text: Localized<string>;
   {
     title: { en: 'My biggest hobby', fr: 'Ma plus grande passion' },
     text: {
-      en: 'For years I organized esports events. Moreover, I am a player for MUC now but I had severals other teams. The game I play is Super Smash Bros Ultimate and play only one charater : Falco. I am one of the best on my character in France and I was in the top ~300 in France',
-      fr: "Pendant des années, j'ai organisé des événements esport. Je joue aujourd'hui pour MUC, après plusieurs autres équipes. Mon jeu est Super Smash Bros Ultimate et je ne joue qu'un seul personnage : Falco. Je suis l'un des meilleurs joueurs Falco de France et j'ai été classé dans le top ~300 français.",
+      en: 'For years I organized esports events. Moreover, I am a player for MUC now but I had severals other teams. The game I play is Super Smash Bros Ultimate and play only one charater : Falco. I am one of the best on my character in France and I was in the top 200–500 in France',
+      fr: "Pendant des années, j'ai organisé des événements esport. Je joue aujourd'hui pour MUC, après plusieurs autres équipes. Mon jeu est Super Smash Bros Ultimate et je ne joue qu'un seul personnage : Falco. Je suis l'un des meilleurs joueurs Falco de France et j'ai été classé dans le top 200–500 français.",
     },
     image: '/images/Honyoru.jpeg',
     alt: 'Honyoru',

@@ -1,0 +1,17 @@
+# Mode développement : `./docker-run.sh dev` (ou `docker compose up --build -V`)
+# Les sources sont montées depuis l'hôte → hot reload de Next sans rebuild.
+services:
+  dev:
+    container_name: portfolio-dev
+    build:
+      context: .
+      target: dev
+    ports:
+      - "3000:3000"
+    env_file: .env.local
+    volumes:
+      - .:/app
+      # volumes anonymes : on garde les node_modules (build Alpine) et le .next
+      # du conteneur au lieu de ceux de l'hôte
+      - /app/node_modules
+      - /app/.next

@@ -109,11 +109,21 @@ const CvAts = ({ t, lang, tags }: CvAtsProps) => {
       <section>
         <h3>{t.headings.esport}</h3>
         <p>{t.esport.text}</p>
+        <p>{t.esport.coaching}</p>
+        <p>
+          {t.esport.profile.label} <a href={t.esport.profile.url}>{t.esport.profile.url}</a>
+        </p>
         <ul>
-          {t.esport.stats.map(({ value, label, detail }) => (
+          {t.esport.stats.map(({ value, label, detail, href }) => (
             <li key={value}>
               {[value, label].filter(Boolean).join(' ')}
               {detail && ` (${detail})`}
+              {href && (
+                <>
+                  {' : '}
+                  <a href={href}>{href}</a>
+                </>
+              )}
             </li>
           ))}
         </ul>
